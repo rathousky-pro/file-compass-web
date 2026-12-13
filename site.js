@@ -1,17 +1,4 @@
 fetch('releases.json').then(r => { if (!r.ok) throw new Error('Release unavailable'); return r.json(); }).then(release => {
-  for (const format of ['zip', 'exe']) {
-    const value = release[format];
-    if (!value) continue;
-    const url = new URL(value, location.href);
-    if (url.protocol !== 'https:') continue;
-    const button = document.querySelector(`[data-download="${format}"]`);
-    const link = document.createElement('a');
-    link.className = 'button primary'; link.href = url.href; link.dataset.download = format;
-    const beta = release.channel === 'beta' ? 'beta ' : '';
-    link.textContent = document.documentElement.lang === 'cs' ? `Stáhnout ${beta}${format.toUpperCase()} ↓` : `Download ${beta}${format.toUpperCase()} ↓`;
-    button.replaceWith(link);
-    document.querySelector(`[data-status="${format}"]`).textContent = release.version;
-  }
   updateDownloadCount(release);
 }).catch(() => { /* The generated links and access notices remain usable without JavaScript or metadata. */ });
 
@@ -50,3 +37,9 @@ async function updateDownloadCount(release) {
     totalElement.textContent = czech ? 'nedostupné' : 'unavailable';
   }
 }
+
+function openVerification(){
+ if(location.hash==='#verify') document.getElementById('verify').open=true;
+}
+window.addEventListener('hashchange',openVerification);
+openVerification();

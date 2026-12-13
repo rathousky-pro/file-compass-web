@@ -7,7 +7,7 @@ Bilingual static website for GitHub Pages. Application sources are maintained se
 - `style.css`: responsive design with keyboard focus and reduced-motion support.
 - `privacy.html` and `privacy-cs.html`: privacy policy. Retain Google verification metadata in the homepage.
 - `assets/`: application branding and application screenshots with synthetic demonstration data. The hero is an actual application screenshot.
-- `releases.json`: HTTPS asset URLs, version/channel, release repository, access mode, release notes and checksum link. Null keeps the respective format disabled. Run `node build.mjs` after changes: download links and access notices are generated into both pages and work without JavaScript. Never publish local runtime/configuration data.
+- `releases.json`: HTTPS asset URLs, version/channel, release repository, access mode, release notes and checksum link. Run `node build.mjs` after changes: download links and access notices are generated into both pages and work without JavaScript. Never publish local runtime/configuration data.
 
 Preview: `node preview.mjs`, then open http://127.0.0.1:4173. Stop with Ctrl+C.
 
@@ -15,11 +15,11 @@ Deploy the static root of `main` through GitHub Pages. Keep `.nojekyll`. Commit 
 
 The download counter sums ZIP and EXE release-asset downloads from the repository configured in `releases.json`. Source-code archives are not counted. For restricted/private downloads the counter explicitly says that counts are not public and makes no GitHub API request. Public API errors display an unavailable state; no visitor analytics or click tracking is used.
 
-The prepared download is the unsigned MIT-licensed 0.9.5 beta / build 20261104.78 from the public website release repository. This local change is pending publication: upload and verify the ZIP and checksum before pushing the download links. The Windows installer remains unavailable. Third-party components retain their original licenses; MIT is not a digital signature. Application source and license links are shown in both language versions.
+Both 0.9.6 beta ZIPs are published in GitHub Releases. Keep zip, offline, sizeBytes and offlineBytes in releases.json in sync with verified assets. Both executables are unsigned.
 
 ## Screenshot gallery
 
-The hero and gallery use current application renders captured on 4 November 2026, with 28 scenes in each language (56 PNGs). Coverage includes panels, copy/progress/conflicts, deletion, archive creation/security, image/video previews/CSV/editor, image/audio conversion, image geometry/audio speed, metadata, analyzer, SMART, synchronization, rename, search, duplicates, network/cloud profiles, configuration and operation history.
+The hero and gallery use 0.9.5 beta application renders captured on 4 November 2026, with 28 scenes in each language (56 PNGs). Coverage includes panels, copy/progress/conflicts, deletion, archive creation/security, image/video previews/CSV/editor, image/audio conversion, image geometry/audio speed, metadata, analyzer, SMART, synchronization, rename, search, duplicates, network/cloud profiles, configuration and operation history.
 
 All files were generated specifically for these screenshots. Network and cloud profiles use fictional names and the reserved `example.test` domain; no connection, authorization, real hardware scan or destructive operation was performed. SMART values and transfer-progress figures are synthetic fixtures. Local fixture paths are replaced by `C:\Examples` in the presentation, and visible text is audited before export. No user files, personal paths or credentials are published. The standalone PNGs are real WPF window renders without annotations or invented controls. `assets/screenshots/manifest.json` records image dimensions and SHA-256 checksums.
 

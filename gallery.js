@@ -1,16 +1,48 @@
 const viewer=document.querySelector('.image-dialog');
-if(viewer && typeof viewer.showModal==='function'){
- const picture=viewer.querySelector('img'),caption=viewer.querySelector('p');
- document.querySelectorAll('[data-lightbox]').forEach(link=>link.addEventListener('click',event=>{
-  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
-  event.preventDefault();picture.src=link.href;picture.alt=link.querySelector('img').alt;caption.textContent=picture.alt;viewer.showModal();
- }));
- viewer.addEventListener('click',event=>{if(event.target===viewer){const box=viewer.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)viewer.close();}});
-}
-
 const filters=document.querySelector('.gallery-filters');
-if(filters){
- filters.hidden=false;
- const cards=[...document.querySelectorAll('[data-gallery-group]')],count=document.querySelector('[data-gallery-count]');
- filters.addEventListener('click',event=>{const button=event.target.closest('[data-gallery-filter]');if(!button)return;const group=button.dataset.galleryFilter;filters.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));cards.forEach(card=>card.hidden=group!=='all'&&card.dataset.galleryGroup!==group);if(count)count.textContent=count.dataset.label+': '+cards.filter(card=>!card.hidden).length;});
+const cards=[...document.querySelectorAll('[data-gallery-group]')];
+const more=document.querySelector('.gallery-more'), count=document.querySelector('[data-gallery-count]');
+const cs=document.documentElement.lang==='cs';
+const highlights=['copy-progress','compression','preview','editor','images','analyzer','sync','duplicates','connections','cloud'];
+let group='all', expanded=false, activeLink;
+function render(){
+ for(const card of cards){
+  const featured=highlights.some(id=>card.querySelector('img').src.endsWith('/'+document.documentElement.lang+'-'+id+'.png'));
+  card.hidden=group==='all'?!expanded&&!featured:card.dataset.galleryGroup!==group;
+ }
+ more.hidden=group!=='all';
+ more.textContent=expanded?(cs?'Zobrazit výběr':'Show highlights'):(cs?'Zobrazit všechny':'Show all')+' ('+cards.length+')';
+ count.textContent=count.dataset.label+': '+cards.filter(c=>!c.hidden).length;
+}
+filters.hidden=false;
+filters.addEventListener('click',e=>{
+ const button=e.target.closest('[data-gallery-filter]');
+ if(!button)return;
+ group=button.dataset.galleryFilter;
+ filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ render();
+});
+more.onclick=()=>{expanded=!expanded;render();if(!expanded)filters.scrollIntoView({block:'center'});};
+render();
+if(viewer && viewer.showModal){
+ const picture=viewer.querySelector('img'),caption=viewer.querySelector('p');
+ const links=[...document.querySelectorAll('[data-lightbox]')];
+ function show(link){
+  activeLink=link;
+  picture.src=link.href;
+  picture.alt=link.querySelector('img').alt;
+  caption.textContent=picture.alt+' · File Compass 0.9.5 beta';
+  if(!viewer.open)viewer.showModal();
+ }
+ function step(n){
+  const visible=links.filter(l=>!l.closest('[hidden]'));
+  show(visible[(visible.indexOf(activeLink)+n+visible.length)%visible.length]);
+ }
+ links.forEach(link=>link.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();show(link);
+ });
+ viewer.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>step(Number(b.dataset.step)));
+ viewer.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}};
+ viewer.onclick=e=>{const r=viewer.getBoundingClientRect();if(e.target===viewer&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))viewer.close();};
 }
